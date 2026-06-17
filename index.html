@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hassan — Designer & Multimedia Artist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --crimson:      #8B0000;
+    --crimson-mid:  #A81010;
+    --crimson-lit:  #C41E3A;
+    --crimson-glow: rgba(139,0,0,0.45);
+    --black:        #0A0A0A;
+    --black-2:      #111111;
+    --black-3:      #1A1A1A;
+    --glass-bg:     rgba(20,4,4,0.55);
+    --glass-border: rgba(180,20,20,0.22);
+    --glass-hover:  rgba(30,6,6,0.72);
+    --text-bright:  #F5F0F0;
+    --text-mid:     #C8B4B4;
+    --text-dim:     #7A6060;
+    --accent-line:  rgba(196,30,58,0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--black);
+    color: var(--text-bright);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 15% 10%, rgba(120,0,0,0.28) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 80%, rgba(100,0,0,0.18) 0%, transparent 55%),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(139,0,0,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(139,0,0,0.03) 80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px) saturate(1.4);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    border-radius: 16px;
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .glass:hover {
+    background: var(--glass-hover);
+    border-color: rgba(196,30,58,0.38);
+  }
+
+  /* HERO */
+  .hero {
+    padding: 48px 48px 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: 'HASSAN';
+    position: absolute;
+    right: -18px;
+    bottom: -28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 148px;
+    color: rgba(139,0,0,0.07);
+    letter-spacing: 4px;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 80px);
+    letter-spacing: 3px;
+    line-height: 0.9;
+    color: var(--text-bright);
+  }
+  .hero-name span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--crimson-lit);
+    margin-bottom: 6px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(139,0,0,0.18);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--crimson-lit);
+    margin-top: 16px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--crimson-lit);
+    box-shadow: 0 0 6px var(--crimson-lit);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  .hero-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+    text-align: right;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--text-mid);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 400;
+  }
+  .contact-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(139,0,0,0.2);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .hero-summary {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--accent-line);
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    max-width: 660px;
+  }
+  .hero-summary strong { color: var(--text-bright); font-weight: 500; }
+
+  /* GRID */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .col-full  { grid-column: 1 / -1; }
+  .col-left  { grid-column: 1; }
+  .col-right { grid-column: 2; }
+
+  /* TILES */
+  .tile { padding: 28px 30px; }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-label .icon {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: rgba(139,0,0,0.25);
+    border: 1px solid var(--glass-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .section-label h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2.5px;
+    color: var(--text-bright);
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent-line), transparent);
+  }
+
+  /* SKILLS */
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(139,0,0,0.14);
+    border: 1px solid rgba(180,20,20,0.25);
+    font-size: 12px; font-weight: 500; color: var(--text-mid);
+    letter-spacing: 0.3px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .skill-chip:hover { background: rgba(139,0,0,0.3); color: var(--text-bright); border-color: rgba(196,30,58,0.5); }
+  .skill-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--crimson-lit); opacity: 0.7; }
+
+  /* EDUCATION */
+  .edu-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(139,0,0,0.12);
+  }
+  .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .edu-item:first-child { padding-top: 0; }
+  .edu-dot {
+    margin-top: 4px; width: 10px; height: 10px;
+    border-radius: 50%; border: 2px solid var(--crimson-mid);
+    background: var(--black-3); flex-shrink: 0;
+    box-shadow: 0 0 8px var(--crimson-glow);
+  }
+  .edu-body .school { font-size: 13.5px; font-weight: 600; color: var(--text-bright); line-height: 1.3; }
+  .edu-body .degree { font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+  .edu-body .year { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--crimson-lit); margin-top: 5px; letter-spacing: 0.5px; }
+
+  /* ACHIEVEMENTS */
+  .achievement-item {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(139,0,0,0.12);
+    display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: flex-start;
+  }
+  .achievement-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .achievement-item:first-child { padding-top: 0; }
+  .trophy {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(139,0,0,0.2); border: 1px solid rgba(180,20,20,0.3);
+    display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+  }
+  .achievement-body .event { font-size: 13px; font-weight: 600; color: var(--text-bright); line-height: 1.3; }
+  .achievement-body .place {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--crimson-lit); margin-top: 4px;
+  }
+  .achievement-body .desc { font-size: 12px; color: var(--text-dim); margin-top: 5px; line-height: 1.6; }
+
+  /* TOOLS */
+  .tools-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tool-pill {
+    padding: 8px 16px; border-radius: 10px;
+    background: rgba(139,0,0,0.1); border: 1px solid rgba(180,20,20,0.2);
+    font-size: 12px; font-weight: 500; color: var(--text-mid); letter-spacing: 0.5px;
+    display: flex; align-items: center; gap: 6px;
+    transition: all 0.2s;
+  }
+  .tool-pill:hover {
+    background: rgba(139,0,0,0.22); color: var(--text-bright);
+    border-color: var(--crimson-lit); transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(139,0,0,0.2);
+  }
+  .tool-pill .ticon { font-size: 16px; }
+
+  /* LANGUAGES */
+  .lang-row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .lang-card {
+    flex: 1; min-width: 120px; padding: 16px 18px; border-radius: 12px;
+    background: rgba(139,0,0,0.1); border: 1px solid rgba(180,20,20,0.18);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .lang-card .lang-name { font-size: 14px; font-weight: 600; color: var(--text-bright); }
+  .lang-card .lang-level { font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px; }
+  .lang-bar { margin-top: 4px; height: 3px; border-radius: 2px; background: rgba(139,0,0,0.2); overflow: hidden; }
+  .lang-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--crimson), var(--crimson-lit)); box-shadow: 0 0 6px var(--crimson-glow); }
+
+  /* INTERESTS */
+  .hobbies-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hobby-tag {
+    padding: 6px 12px; border-radius: 8px;
+    background: rgba(20,4,4,0.6); border: 1px solid rgba(180,20,20,0.18);
+    font-size: 12px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 5px;
+  }
+  .hobby-tag:hover { color: var(--text-mid); border-color: rgba(196,30,58,0.35); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 28px; text-align: center;
+    font-size: 11px; color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace; letter-spacing: 1px;
+  }
+  .footer span { color: var(--crimson-lit); }
+
+  .right-col-stack { display: flex; flex-direction: column; gap: 20px; }
+
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+    .col-left, .col-right, .col-full { grid-column: 1; }
+    .hero { padding: 30px 24px 28px; }
+    .hero-top { flex-direction: column; }
+    .hero-contacts { text-align: left; }
+    .contact-item { justify-content: flex-start; }
+    .hero::after { font-size: 90px; right: -10px; bottom: -18px; }
+    .tile { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="glass hero">
+    <div class="hero-top">
+      <div>
+        <div class="hero-name">
+          <span>Portfolio · CV</span>
+          Hassan
+        </div>
+        <div class="hero-badge">Available for Projects</div>
+      </div>
+      <div class="hero-contacts">
+        <div class="contact-item">
+          <span>hassanik996@gmail.com</span>
+          <div class="contact-icon">✉</div>
+        </div>
+        <div class="contact-item">
+          <span>Lahore, Pakistan</span>
+          <div class="contact-icon">📍</div>
+        </div>
+        <div class="contact-item">
+          <span>@Haiysn_</span>
+          <div class="contact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:#C41E3A;">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <circle cx="12" cy="12" r="4"/>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hero-summary">
+      A highly driven multimedia artist with <strong>4+ years</strong> of hands-on experience in digital creation.
+      Specialised in <strong>graphic design</strong>, <strong>3D modeling</strong>, and <strong>motion graphics</strong> —
+      with a competitive edge proven across top institutional design and tech festivals.
+      Passionate about the intersection of <strong>technology, digital art, and automotive culture</strong>.
+    </p>
+  </div>
+
+  <!-- GRID -->
+  <div class="grid">
+
+    <!-- CORE EXPERTISE -->
+    <div class="glass tile col-full">
+      <div class="section-label">
+        <div class="icon">⚡</div>
+        <h2>Core Expertise</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="dot"></span>Graphic Design</div>
+        <div class="skill-chip"><span class="dot"></span>3D Modeling</div>
+        <div class="skill-chip"><span class="dot"></span>Motion Graphics</div>
+        <div class="skill-chip"><span class="dot"></span>Digital Illustration</div>
+        <div class="skill-chip"><span class="dot"></span>Visual Branding</div>
+        <div class="skill-chip"><span class="dot"></span>Compositing</div>
+        <div class="skill-chip"><span class="dot"></span>Typography</div>
+        <div class="skill-chip"><span class="dot"></span>Art Direction</div>
+        <div class="skill-chip"><span class="dot"></span>Video Editing</div>
+        <div class="skill-chip"><span class="dot"></span>UI / Visual Design</div>
+        <div class="skill-chip"><span class="dot"></span>Digital Art</div>
+        <div class="skill-chip"><span class="dot"></span>Content Creation</div>
+      </div>
+    </div>
+
+    <!-- SOFTWARE -->
+    <div class="glass tile col-full">
+      <div class="section-label">
+        <div class="icon">🛠</div>
+        <h2>Software & Tools</h2>
+      </div>
+      <div class="tools-row">
+        <div class="tool-pill"><span class="ticon">🎨</span>Adobe Photoshop</div>
+        <div class="tool-pill"><span class="ticon">✦</span>Adobe Illustrator</div>
+        <div class="tool-pill"><span class="ticon">▶</span>Adobe Premiere Pro</div>
+        <div class="tool-pill"><span class="ticon">✨</span>Adobe After Effects</div>
+        <div class="tool-pill"><span class="ticon">📐</span>Adobe InDesign</div>
+        <div class="tool-pill"><span class="ticon">🤖</span>AI Design Tools</div>
+        <div class="tool-pill"><span class="ticon">📦</span>3D Modeling Suite</div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="glass tile col-left">
+      <div class="section-label">
+        <div class="icon">🏆</div>
+        <h2>Achievements</h2>
+      </div>
+
+      <div class="achievement-item">
+        <div class="trophy">🥇</div>
+        <div class="achievement-body">
+          <div class="event">Aitchison College Tech / Design Competition</div>
+          <div class="place">Champion · 1st Place</div>
+          <div class="desc">Competed against top-tier student designers, delivering high-quality creative assets under strict competition constraints to secure the top spot.</div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="trophy">🥈</div>
+        <div class="achievement-body">
+          <div class="event">FAST-NUCES University Media / Tech Festival</div>
+          <div class="place">Runner-Up · 2nd Place</div>
+          <div class="desc">Demonstrated advanced technical skill and creative problem-solving in a competitive university-level environment.</div>
+        </div>
+      </div>
+
+      <div class="achievement-item">
+        <div class="trophy">🎖</div>
+        <div class="achievement-body">
+          <div class="event">School-Level Competitions — LGS & ISL</div>
+          <div class="place">Multiple Podium Finishes</div>
+          <div class="desc">Consistently represented institution in design, digital art, and tech events across various school branches.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Education + Languages -->
+    <div class="col-right right-col-stack">
+
+      <div class="glass tile">
+        <div class="section-label">
+          <div class="icon">🎓</div>
+          <h2>Education</h2>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <div class="school">Forman Christian College University</div>
+            <div class="degree">FCCU, Lahore</div>
+            <div class="year">Upcoming · Enrolled</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <div class="school">Intermediate in Computer Science (ICS)</div>
+            <div class="degree">Current Qualification</div>
+            <div class="year">2026 – Present</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <div class="school">Lahore Grammar School (LGS)</div>
+            <div class="degree">Matriculation</div>
+            <div class="year">Graduated 2026</div>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-dot"></div>
+          <div class="edu-body">
+            <div class="school">Professional Certifications</div>
+            <div class="degree">Design & Multimedia · NeXskill</div>
+            <div class="year">Certified</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass tile">
+        <div class="section-label">
+          <div class="icon">🌐</div>
+          <h2>Languages</h2>
+        </div>
+        <div class="lang-row">
+          <div class="lang-card">
+            <div class="lang-name">English</div>
+            <div class="lang-level">Professional</div>
+            <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
+          </div>
+          <div class="lang-card">
+            <div class="lang-name">Urdu</div>
+            <div class="lang-level">Native</div>
+            <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- INTERESTS -->
+    <div class="glass tile col-full">
+      <div class="section-label">
+        <div class="icon">✦</div>
+        <h2>Interests & Passions</h2>
+      </div>
+      <div class="hobbies-list">
+        <div class="hobby-tag">🚗 Automotive Culture</div>
+        <div class="hobby-tag">🎨 Digital Art</div>
+        <div class="hobby-tag">🖼 3D Rendering</div>
+        <div class="hobby-tag">🎬 Motion Design</div>
+        <div class="hobby-tag">💻 Tech & Innovation</div>
+        <div class="hobby-tag">📸 Visual Storytelling</div>
+        <div class="hobby-tag">🎮 Game Art & Design</div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <div class="footer">
+    <span>HASSAN</span> · Designer & Multimedia Artist · Lahore, Pakistan · hassanik996@gmail.com
+  </div>
+
+</div>
+</body>
+</html>

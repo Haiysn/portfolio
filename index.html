@@ -11,16 +11,21 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+    --crimson-deep: #3C0303;
+    --crimson-wine: #5C0A14;
     --crimson:      #8B0000;
     --crimson-mid:  #A81010;
     --crimson-lit:  #C41E3A;
+    --crimson-ember:#E14B3F;
+    --crimson-rose: #D98A93;
     --crimson-glow: rgba(139,0,0,0.45);
     --black:        #0A0A0A;
     --black-2:      #111111;
     --black-3:      #1A1A1A;
-    --glass-bg:     rgba(20,4,4,0.55);
-    --glass-border: rgba(180,20,20,0.22);
-    --glass-hover:  rgba(30,6,6,0.72);
+    --glass-bg:     linear-gradient(160deg, rgba(38,5,8,0.62) 0%, rgba(12,2,3,0.46) 50%, rgba(28,4,6,0.6) 100%);
+    --glass-border: rgba(190,25,25,0.24);
+    --glass-hover:  linear-gradient(160deg, rgba(50,7,10,0.8) 0%, rgba(18,3,4,0.64) 50%, rgba(40,7,8,0.8) 100%);
+    --glass-sheen:  rgba(255,235,230,0.05);
     --text-bright:  #F5F0F0;
     --text-mid:     #C8B4B4;
     --text-dim:     #7A6060;
@@ -44,7 +49,8 @@
     inset: 0;
     background:
       radial-gradient(ellipse 70% 55% at 15% 10%, rgba(120,0,0,0.28) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 40% at 85% 80%, rgba(100,0,0,0.18) 0%, transparent 55%),
+      radial-gradient(ellipse 55% 45% at 85% 80%, rgba(180,30,20,0.16) 0%, transparent 55%),
+      radial-gradient(ellipse 45% 40% at 50% 50%, rgba(60,3,5,0.22) 0%, transparent 65%),
       repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(139,0,0,0.04) 80px),
       repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(139,0,0,0.03) 80px);
     pointer-events: none;
@@ -62,14 +68,16 @@
   .glass {
     background: var(--glass-bg);
     border: 1px solid var(--glass-border);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
     border-radius: 16px;
-    transition: background 0.25s, border-color 0.25s;
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 20px 44px -26px rgba(139,0,0,0.4);
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
   .glass:hover {
     background: var(--glass-hover);
-    border-color: rgba(196,30,58,0.38);
+    border-color: rgba(196,30,58,0.4);
+    box-shadow: inset 0 1px 0 var(--glass-sheen), 0 24px 52px -22px rgba(196,30,58,0.42);
   }
 
   /* HERO */
@@ -123,7 +131,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(139,0,0,0.18);
+    background: linear-gradient(135deg, rgba(168,16,16,0.26), rgba(60,3,3,0.12));
     border: 1px solid var(--glass-border);
     border-radius: 999px;
     padding: 6px 14px;
@@ -167,7 +175,7 @@
   .contact-icon {
     width: 28px; height: 28px;
     border-radius: 8px;
-    background: rgba(139,0,0,0.2);
+    background: linear-gradient(145deg, rgba(168,16,16,0.3), rgba(50,3,4,0.14));
     border: 1px solid var(--glass-border);
     display: flex; align-items: center; justify-content: center;
     font-size: 13px;
@@ -207,7 +215,7 @@
   .section-label .icon {
     width: 30px; height: 30px;
     border-radius: 8px;
-    background: rgba(139,0,0,0.25);
+    background: linear-gradient(145deg, rgba(178,18,18,0.34), rgba(56,3,5,0.16));
     border: 1px solid var(--glass-border);
     display: flex; align-items: center; justify-content: center;
     font-size: 14px;
@@ -223,7 +231,7 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: linear-gradient(90deg, var(--accent-line), transparent);
+    background: linear-gradient(90deg, var(--crimson-lit), var(--crimson-ember) 30%, transparent);
   }
 
   /* SKILLS */
@@ -232,13 +240,13 @@
     display: flex; align-items: center; gap: 6px;
     padding: 7px 14px;
     border-radius: 999px;
-    background: rgba(139,0,0,0.14);
+    background: linear-gradient(135deg, rgba(150,10,10,0.18), rgba(60,4,6,0.08));
     border: 1px solid rgba(180,20,20,0.25);
     font-size: 12px; font-weight: 500; color: var(--text-mid);
     letter-spacing: 0.3px;
     transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
-  .skill-chip:hover { background: rgba(139,0,0,0.3); color: var(--text-bright); border-color: rgba(196,30,58,0.5); }
+  .skill-chip:hover { background: linear-gradient(135deg, rgba(190,16,16,0.4), rgba(90,5,8,0.2)); color: var(--text-bright); border-color: rgba(196,30,58,0.5); }
   .skill-chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--crimson-lit); opacity: 0.7; }
 
   /* EDUCATION */
@@ -252,7 +260,7 @@
   .edu-dot {
     margin-top: 4px; width: 10px; height: 10px;
     border-radius: 50%; border: 2px solid var(--crimson-mid);
-    background: var(--black-3); flex-shrink: 0;
+    background: radial-gradient(circle at 35% 30%, var(--crimson-wine), var(--black-3) 70%); flex-shrink: 0;
     box-shadow: 0 0 8px var(--crimson-glow);
   }
   .edu-body .school { font-size: 13.5px; font-weight: 600; color: var(--text-bright); line-height: 1.3; }
@@ -269,7 +277,7 @@
   .achievement-item:first-child { padding-top: 0; }
   .trophy {
     width: 36px; height: 36px; border-radius: 10px;
-    background: rgba(139,0,0,0.2); border: 1px solid rgba(180,20,20,0.3);
+    background: linear-gradient(150deg, rgba(178,18,18,0.32), rgba(56,3,5,0.14)); border: 1px solid rgba(180,20,20,0.3);
     display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
   }
   .achievement-body .event { font-size: 13px; font-weight: 600; color: var(--text-bright); line-height: 1.3; }
@@ -284,13 +292,13 @@
   .tools-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .tool-pill {
     padding: 8px 16px; border-radius: 10px;
-    background: rgba(139,0,0,0.1); border: 1px solid rgba(180,20,20,0.2);
+    background: linear-gradient(135deg, rgba(150,10,10,0.16), rgba(50,3,4,0.06)); border: 1px solid rgba(180,20,20,0.2);
     font-size: 12px; font-weight: 500; color: var(--text-mid); letter-spacing: 0.5px;
     display: flex; align-items: center; gap: 6px;
     transition: all 0.2s;
   }
   .tool-pill:hover {
-    background: rgba(139,0,0,0.22); color: var(--text-bright);
+    background: linear-gradient(135deg, rgba(190,16,16,0.32), rgba(80,5,7,0.16)); color: var(--text-bright);
     border-color: var(--crimson-lit); transform: translateY(-2px);
     box-shadow: 0 4px 16px rgba(139,0,0,0.2);
   }
@@ -300,19 +308,19 @@
   .lang-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .lang-card {
     flex: 1; min-width: 120px; padding: 16px 18px; border-radius: 12px;
-    background: rgba(139,0,0,0.1); border: 1px solid rgba(180,20,20,0.18);
+    background: linear-gradient(160deg, rgba(150,10,10,0.16), rgba(38,3,4,0.06)); border: 1px solid rgba(180,20,20,0.18);
     display: flex; flex-direction: column; gap: 6px;
   }
   .lang-card .lang-name { font-size: 14px; font-weight: 600; color: var(--text-bright); }
   .lang-card .lang-level { font-size: 11px; color: var(--text-dim); letter-spacing: 0.5px; }
   .lang-bar { margin-top: 4px; height: 3px; border-radius: 2px; background: rgba(139,0,0,0.2); overflow: hidden; }
-  .lang-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--crimson), var(--crimson-lit)); box-shadow: 0 0 6px var(--crimson-glow); }
+  .lang-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--crimson-mid), var(--crimson-ember)); box-shadow: 0 0 6px var(--crimson-glow); }
 
   /* INTERESTS */
   .hobbies-list { display: flex; flex-wrap: wrap; gap: 8px; }
   .hobby-tag {
     padding: 6px 12px; border-radius: 8px;
-    background: rgba(20,4,4,0.6); border: 1px solid rgba(180,20,20,0.18);
+    background: linear-gradient(150deg, rgba(50,5,7,0.68), rgba(14,2,3,0.48)); border: 1px solid rgba(180,20,20,0.18);
     font-size: 12px; color: var(--text-dim);
     display: flex; align-items: center; gap: 5px;
   }
@@ -356,11 +364,21 @@
       <div class="hero-contacts">
         <div class="contact-item">
           <span>hassanik996@gmail.com</span>
-          <div class="contact-icon">✉</div>
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M2 6l10 7 10-7"/>
+            </svg>
+          </div>
         </div>
         <div class="contact-item">
           <span>Lahore, Pakistan</span>
-          <div class="contact-icon">📍</div>
+          <div class="contact-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+              <path d="M12 22s7-7.58 7-13a7 7 0 1 0-14 0c0 5.42 7 13 7 13z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+          </div>
         </div>
         <div class="contact-item">
           <span>@Haiysn_</span>
@@ -388,7 +406,11 @@
     <!-- CORE EXPERTISE -->
     <div class="glass tile col-full">
       <div class="section-label">
-        <div class="icon">⚡</div>
+        <div class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" style="color:var(--crimson-lit);display:block;">
+            <path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+          </svg>
+        </div>
         <h2>Core Expertise</h2>
       </div>
       <div class="skills-grid">
@@ -410,29 +432,43 @@
     <!-- SOFTWARE -->
     <div class="glass tile col-full">
       <div class="section-label">
-        <div class="icon">🛠</div>
+        <div class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+            <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2 2.8-2.8z"/>
+          </svg>
+        </div>
         <h2>Software & Tools</h2>
       </div>
       <div class="tools-row">
-        <div class="tool-pill"><span class="ticon">🎨</span>Adobe Photoshop</div>
-        <div class="tool-pill"><span class="ticon">✦</span>Adobe Illustrator</div>
-        <div class="tool-pill"><span class="ticon">▶</span>Adobe Premiere Pro</div>
-        <div class="tool-pill"><span class="ticon">✨</span>Adobe After Effects</div>
-        <div class="tool-pill"><span class="ticon">📐</span>Adobe InDesign</div>
-        <div class="tool-pill"><span class="ticon">🤖</span>AI Design Tools</div>
-        <div class="tool-pill"><span class="ticon">📦</span>3D Modeling Suite</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="m21 15-5-5-4 4-3-3-6 6"/></svg></span>Adobe Photoshop</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.5 7.5"/><circle cx="11" cy="11" r="2"/></svg></span>Adobe Illustrator</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M10 8.5v7l6-3.5-6-3.5z" fill="currentColor" stroke="none"/></svg></span>Adobe Premiere Pro</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/></svg></span>Adobe After Effects</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></span>Adobe InDesign</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 9h.01"/><path d="M8 15c1 1 2.2 1.6 4 1.6s3-.6 4-1.6"/></svg></span>AI Design Tools</div>
+        <div class="tool-pill"><span class="ticon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>3D Modeling Suite</div>
       </div>
     </div>
 
     <!-- ACHIEVEMENTS -->
     <div class="glass tile col-left">
       <div class="section-label">
-        <div class="icon">🏆</div>
+        <div class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+            <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/>
+            <path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/>
+          </svg>
+        </div>
         <h2>Achievements</h2>
       </div>
 
       <div class="achievement-item">
-        <div class="trophy">🥇</div>
+        <div class="trophy">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+            <path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/>
+            <path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/>
+          </svg>
+        </div>
         <div class="achievement-body">
           <div class="event">Aitchison College Tech / Design Competition</div>
           <div class="place">Champion · 1st Place</div>
@@ -441,19 +477,28 @@
       </div>
 
       <div class="achievement-item">
-        <div class="trophy">🥈</div>
+        <div class="trophy">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-rose);display:block;">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M8.5 13 6 22l6-3 6 3-2.5-9"/>
+          </svg>
+        </div>
         <div class="achievement-body">
           <div class="event">FAST-NUCES University Media / Tech Festival</div>
-          <div class="place">Runner-Up · 2nd Place</div>
+          <div class="place" style="color:var(--crimson-rose);">Runner-Up · 2nd Place</div>
           <div class="desc">Demonstrated advanced technical skill and creative problem-solving in a competitive university-level environment.</div>
         </div>
       </div>
 
       <div class="achievement-item">
-        <div class="trophy">🎖</div>
+        <div class="trophy">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-ember);display:block;">
+            <path d="M12 2l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-1.5L12 2z"/>
+          </svg>
+        </div>
         <div class="achievement-body">
           <div class="event">School-Level Competitions — LGS & ISL</div>
-          <div class="place">Multiple Podium Finishes</div>
+          <div class="place" style="color:var(--crimson-ember);">Multiple Podium Finishes</div>
           <div class="desc">Consistently represented institution in design, digital art, and tech events across various school branches.</div>
         </div>
       </div>
@@ -464,7 +509,12 @@
 
       <div class="glass tile">
         <div class="section-label">
-          <div class="icon">🎓</div>
+          <div class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+              <path d="M12 3 2 8l10 5 10-5-10-5z"/>
+              <path d="M6 10.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-5.5"/>
+            </svg>
+          </div>
           <h2>Education</h2>
         </div>
 
@@ -507,7 +557,12 @@
 
       <div class="glass tile">
         <div class="section-label">
-          <div class="icon">🌐</div>
+          <div class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            </svg>
+          </div>
           <h2>Languages</h2>
         </div>
         <div class="lang-row">
@@ -529,17 +584,21 @@
     <!-- INTERESTS -->
     <div class="glass tile col-full">
       <div class="section-label">
-        <div class="icon">✦</div>
+        <div class="icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" style="color:var(--crimson-lit);display:block;">
+            <path fill="currentColor" d="M12 2c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/>
+          </svg>
+        </div>
         <h2>Interests & Passions</h2>
       </div>
       <div class="hobbies-list">
-        <div class="hobby-tag">🚗 Automotive Culture</div>
-        <div class="hobby-tag">🎨 Digital Art</div>
-        <div class="hobby-tag">🖼 3D Rendering</div>
-        <div class="hobby-tag">🎬 Motion Design</div>
-        <div class="hobby-tag">💻 Tech & Innovation</div>
-        <div class="hobby-tag">📸 Visual Storytelling</div>
-        <div class="hobby-tag">🎮 Game Art & Design</div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><rect x="2" y="13" width="20" height="5" rx="1.5"/><circle cx="7" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/></svg><span>Automotive Culture</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.5 1.5-1.3 0-.4-.2-.7-.4-1-.3-.3-.4-.6-.4-1 0-.8.7-1.4 1.5-1.4H16a4 4 0 0 0 4-4c0-5-3.6-9.3-8-9.3z"/><circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/></svg><span>Digital Art</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg><span>3D Rendering</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><path d="M4 8l1-4h3l-1 4M9 8l1-4h3l-1 4M14 8l1-4h3l-1 4"/><rect x="3" y="8" width="18" height="12" rx="1.5"/></svg><span>Motion Design</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><span>Tech & Innovation</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.3"/></svg><span>Visual Storytelling</span></div>
+        <div class="hobby-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--crimson-lit);display:block;flex-shrink:0;"><rect x="2" y="8" width="20" height="10" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r="1" fill="currentColor" stroke="none"/></svg><span>Game Art & Design</span></div>
       </div>
     </div>
 
